@@ -1,0 +1,41 @@
+﻿@model List<Razor.Models.Product>
+
+@{
+    ViewData["Title"] = "Product List";
+}
+
+<h2>Product List</h2>
+<p>Total Products: @ViewBag.ProductCount</p>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+
+            <th>Name</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>
+                    @if (product.InStock)
+                    {
+
+
+                        <span style="color:green;">In Stock</span>
+                    }
+                    else
+                    {
+                        <span style="color:red;">Out of Stock</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
